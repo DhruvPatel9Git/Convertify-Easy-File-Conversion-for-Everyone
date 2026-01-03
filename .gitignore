@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+env/
+venv/
+.venv/
+
+# AWS SAM
+.aws-sam/
+
+# Layer build artifact
+/layer
+
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+# Create .gitignore to exclude virtual environment
+cat > .gitignore << 'EOF'
+# Virtual environment
+env/
+venv/
+.venv/
+
+# SAM build
+.aws-sam/
+
+/layer/layer.zip
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+EOF

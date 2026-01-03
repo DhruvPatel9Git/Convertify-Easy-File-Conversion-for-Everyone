@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Converter - Serverless API</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📄 File Converter</h1>
+        <p class="subtitle">
+          Convert your files to different formats using our serverless API
+        </p>
+      </header>
+
+      <main>
+        <!-- Configuration Section -->
+        <section class="config-section">
+          <h2>API Configuration</h2>
+          <div class="input-group">
+            <label for="apiUrl">API Base URL:</label>
+            <input
+              type="text"
+              id="apiUrl"
+              placeholder="https://your-api.execute-api.region.amazonaws.com/Prod"
+              value=""
+            />
+            <button id="saveConfig" class="btn btn-secondary">Save</button>
+          </div>
+          <p class="help-text">
+            Enter your API Gateway URL from the SAM deployment output
+          </p>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+          <h2>Upload & Convert File</h2>
+          <div class="upload-area" id="uploadArea">
+            <div class="upload-content">
+              <svg
+                class="upload-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <p class="upload-text">
+                Drag and drop your file here or click to browse
+              </p>
+              <p class="upload-hint">Supported: PDF, DOCX, TXT, JPG, PNG</p>
+              <input
+                type="file"
+                id="fileInput"
+                accept=".pdf,.docx,.txt,.jpg,.jpeg,.png"
+                hidden
+              />
+            </div>
+          </div>
+          <div id="fileInfo" class="file-info hidden">
+            <div class="file-details">
+              <span class="file-name" id="fileName"></span>
+              <span class="file-size" id="fileSize"></span>
+              <button id="removeFile" class="btn-remove">×</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Conversion Options -->
+        <section class="conversion-section">
+          <h2>Conversion Options</h2>
+          <div class="input-group">
+            <label for="targetFormat">Convert to:</label>
+            <select id="targetFormat" disabled>
+              <option value="">Select target format...</option>
+            </select>
+          </div>
+          <div id="formatInfo" class="format-info hidden">
+            <p>Supported conversions will appear here after selecting a file</p>
+          </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="actions-section">
+          <button id="uploadBtn" class="btn btn-primary" disabled>
+            Upload & Convert
+          </button>
+          <button id="refreshFormats" class="btn btn-secondary">
+            Refresh Supported Formats
+          </button>
+        </section>
+
+        <!-- Jobs Section -->
+        <section class="jobs-section">
+          <h2>Conversion Jobs</h2>
+          <div id="jobsList" class="jobs-list">
+            <p class="empty-state">
+              No jobs yet. Upload a file to get started!
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Loading Overlay -->
+      <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

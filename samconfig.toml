@@ -1,0 +1,18 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "file-converter-app"
+s3_prefix = "file-converter-app"
+region = "ap-southeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+disable_rollback = true
+parameter_overrides = "ProjectName=\"file-converter-api\" DeleteSource=\"false\" SourceBucket=\"file-converter-source-311376119601\" DestinationBucket=\"file-converter-destination-311376119601\""
+# Use an explicit artifacts bucket you own to avoid SAM-managed bucket resolution issues.
+# This bucket must exist and be in the same region (ap-southeast-1).
+s3_bucket = "file-converter-source-311376119601"
+resolve_s3 = false
+image_repositories = []
+
+[default.global.parameters]
+region = "ap-southeast-1"
